@@ -5,9 +5,12 @@ import model.dao.DepartmentDao;
 import model.entities.Department;
 
 import java.util.List;
+import java.util.Scanner;
 
 public class Program2 {
     public static void main (String[] args){
+
+        Scanner scanner = new Scanner(System.in);
 
         DepartmentDao departmentDao = DaoFactory.createDepartmentDao();
 
@@ -32,5 +35,13 @@ public class Program2 {
         department.setName("Home appliances");
         departmentDao.update(department);
         System.out.println("Update completed");
+
+        System.out.println("\n=== TEST 5: department delete ====");
+        System.out.print("Enter the ID you want to delete: ");
+        int id = scanner.nextInt();
+        departmentDao.deleteById(id);
+        System.out.println("Delete completed");
+
+        scanner.close();
     }
 }
